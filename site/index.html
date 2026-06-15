@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agent d'accueil — AgroToulouse (ENSAT)</title>
+  <meta name="description" content="Agent conversationnel d'accueil de l'École Nationale Supérieure Agronomique de Toulouse (ENSAT / AgroToulouse)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="assets/logo-ensat.png" />
+</head>
+<body>
+  <div class="workspace">
+  <div class="app">
+    <!-- En-tête branded -->
+    <header class="app-header">
+      <div class="header-inner">
+        <img class="logo" src="assets/logo-ensat.png" alt="Logo ENSAT AgroToulouse" />
+        <div class="header-titles">
+          <h1>Agent d'accueil</h1>
+          <p class="baseline">AgroToulouse · le terreau des ingénieurs agro</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Fenêtre de conversation -->
+    <main class="chat" id="chat" aria-live="polite" aria-label="Conversation avec l'agent d'accueil"></main>
+
+    <!-- Suggestions -->
+    <div class="suggestions" id="suggestions" aria-label="Questions suggérées"></div>
+
+    <!-- Saisie -->
+    <form class="composer" id="composer" autocomplete="off">
+      <input
+        id="input"
+        type="text"
+        name="message"
+        placeholder="Posez votre question sur l'école…"
+        aria-label="Votre question"
+        maxlength="400"
+        required
+      />
+      <button type="submit" aria-label="Envoyer">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <path fill="currentColor" d="M3 11.5 21 3l-8.5 18-2.2-7.3L3 11.5Z" />
+        </svg>
+      </button>
+    </form>
+
+    <footer class="app-footer">
+      <span>Assistant d'information — réponses limitées au périmètre de l'école.</span>
+      <span class="dot">·</span>
+      <span>Données : www.ensat.fr</span>
+    </footer>
+  </div>
+
+  <!-- Visionneuse de document (panneau de droite) -->
+  <aside class="viewer" id="viewer" aria-label="Visionneuse de documents" aria-hidden="true">
+    <div class="viewer-bar">
+      <div class="viewer-tabs" id="viewerTabs" role="tablist" aria-label="Onglets ouverts"></div>
+      <a class="viewer-btn" id="viewerOpenTab" href="#" target="_blank" rel="noopener" title="Ouvrir l'onglet actif dans le navigateur">Navigateur</a>
+      <button type="button" class="viewer-btn viewer-close" id="viewerClose" aria-label="Fermer la visionneuse">Fermer</button>
+    </div>
+    <div class="viewer-frames" id="viewerFrames"></div>
+  </aside>
+  </div>
+
+  <script src="kb.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
